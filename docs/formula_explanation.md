@@ -28,7 +28,9 @@ Where:
 - $L$ = Average supplier lead time (days)
 - $\sigma_d$ = Standard deviation of daily forecast demand
 - $\bar{d}$ = Mean daily forecast demand
-- $\sigma_L$ = Standard deviation of lead time (0 if lead time is constant)
+- $\sigma_L$ = Standard deviation of lead time (`lead_time_std_days` in operational data, or 0 if lead time is constant)
+
+In `src/replenishment.py`, `build_recommendations()` supports `SafetyStockPolicy.FIXED_DAYS`, `SafetyStockPolicy.Z_SCORE` (automatically deriving $\sigma_d$ from time-series forecasts or an explicit `demand_std_column` / `sigma_demand` parameter), and `"from_operations"` (applying each product's assigned policy from `src/synthetic_operational_data.py`).
 
 ---
 

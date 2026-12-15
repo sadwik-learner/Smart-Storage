@@ -570,6 +570,83 @@ class TestBuildRecommendations(unittest.TestCase):
         self.assertEqual(len(result), 1)
         self.assertAlmostEqual(result.iloc[0]["expected_lead_time_demand"], 45.0)
 
+    def test_z_score_policy_with_timeseries_std(self):
+        """Z_SCORE policy in timeseries mode should use forecast std dev."""
+        inv = _base_inv(level=20)
+        fc = pd.DataFrame([
+            {"Product ID": "P001", "Store ID": "S001", "forecast_date": "2024-01-01", "forecast_units": 10.0},
+            {"Product ID": "P001", "Store ID": "S001", "forecast_date": "2024-01-02", "forecast_units": 20.0},
+            {"Product ID": "P001", "Store ID": "S001", "forecast_date": "2024-01-03", "forecast_units": 30.0},
+        ])
+        ops = _base_ops()
+        ops["lead_time_days"] = 3
+        result = build_recommendations(
+            inv, fc, ops,
+            forecast_mode="timeseries",
+            safety_stock_policy=SafetyStockPolicy.Z_SCORE,
+            z_score=1.65,
+        )
+        # std([10, 20, 30], ddof=1) = 10.0; SS = ceil(1.65 * sqrt(3 * 100)) = ceil(28.58) = 29
+        self.assertEqual(result.iloc[0]["safety_stock_policy_used"], "z_score")
+        self.assertEqual(result.iloc[0]["safety_stock_units"], 29)
+
+    def test_from_operations_safety_stock_policy(self):
+        """safety_stock_policy='from_operations' should use per-product operational policy."""
+        inv = pd.DataFrame([
+            {"Product ID": "P001", "Store ID": "S001", "Inventory Level": 100},
+            {"Product ID": "P002", "Store ID": "S001", "Inventory Level": 100},
+        ])
+        fc = pd.DataFrame([
+            {"Product ID": "P001", "Store ID": "S001", "forecast_units": 20.0},
+            {"Product ID": "P002", "Store ID": "S001", "forecast_units": 20.0},
+        ])
+        ops = pd.DataFrame([
+            {
+                "Product ID": "P001", "supplier_id": "SUP001",
+                "lead_time_days": 3, "minimum_order_quantity": 10,
+                "unit_cost": 50.0, "ordering_cost": 100.0,
+                "annual_holding_cost_per_unit": 10.0, "storage_capacity_units": 500,
+                "safety_stock_policy": "fixed_days", "safety_days": 2.0,
+                "safety_z_score": 1.65, "lead_time_std_days": 0.5,
+            },
+            {
+                "Product ID": "P002", "supplier_id": "SUP002",
+                "lead_time_days": 3, "minimum_order_quantity": 10,
+                "unit_cost": 50.0, "ordering_cost": 100.0,
+                "annual_holding_cost_per_unit": 10.0, "storage_capacity_units": 500,
+                "safety_stock_policy": "z_score", "safety_days": 2.0,
+                "safety_z_score": 1.65, "lead_time_std_days": 0.5,
+            },
+        ])
+        result = build_recommendations(
+            inv, fc, ops,
+            safety_stock_policy="from_operations",
+        )
+        p1 = result[result["product_id"] == "P001"].iloc[0]
+        p2 = result[result["product_id"] == "P002"].iloc[0]
+        self.assertEqual(p1["safety_stock_policy_used"], "fixed_days")
+        self.assertEqual(p1["safety_stock_units"], 40)  # ceil(20 * 2.0)
+        self.assertEqual(p2["safety_stock_policy_used"], "z_score")
+        self.assertEqual(p2["safety_stock_units"], 17)  # ceil(1.65 * sqrt(20^2 * 0.5^2)) = ceil(16.5)
+
+    def test_timeseries_auto_date_column_and_custom_forecast_col(self):
+        """Timeseries mode should fall back to 'Date' and accept custom forecast columns."""
+        inv = _base_inv(level=20)
+        fc = pd.DataFrame([
+            {"Product ID": "P001", "Store ID": "S001", "Date": "2024-01-02", "arima_1_0_0_forecast": 15.0},
+            {"Product ID": "P001", "Store ID": "S001", "Date": "2024-01-01", "arima_1_0_0_forecast": 10.0},
+            {"Product ID": "P001", "Store ID": "S001", "Date": "2024-01-03", "arima_1_0_0_forecast": 20.0},
+        ])
+        ops = _base_ops()
+        ops["lead_time_days"] = 2
+        result = build_recommendations(
+            inv, fc, ops,
+            forecast_column="arima_1_0_0_forecast",
+            forecast_mode="timeseries",
+        )
+        # First 2 sorted dates: 2024-01-01 (10) + 2024-01-02 (15) = 25
+        self.assertAlmostEqual(result.iloc[0]["expected_lead_time_demand"], 25.0)
+
 
 # ===========================================================================
 # 8. Synthetic operational data tests
@@ -659,6 +736,30 @@ class TestSyntheticOperationalData(unittest.TestCase):
         df = self._make_base_df()
         result = generate_operational_data(df, seed=42)
         self.assertTrue(result["operational_data_is_synthetic"].all())
+
+    def test_safety_stock_policy_and_reliability_columns(self):
+        df = self._make_base_df()
+        result = generate_operational_data(df, seed=42)
+        for col in ["safety_stock_policy", "safety_days", "service_level_target",
+                    "safety_z_score", "supplier_reliability_score", "lead_time_std_days"]:
+            self.assertIn(col, result.columns)
+        self.assertTrue(result["safety_stock_policy"].isin(["fixed_days", "z_score"]).all())
+        self.assertTrue((result["supplier_reliability_score"] >= 0.80).all())
+        self.assertTrue((result["supplier_reliability_score"] <= 0.99).all())
+        self.assertTrue((result["lead_time_std_days"] > 0).all())
+        self.assertTrue(result["safety_z_score"].isin([1.28, 1.65, 2.05]).all())
+
+    def test_safety_stock_policy_mode_forced(self):
+        df = self._make_base_df()
+        r_fixed = generate_operational_data(df, seed=42, safety_stock_policy="fixed_days")
+        r_z = generate_operational_data(df, seed=42, safety_stock_policy="z_score")
+        self.assertTrue((r_fixed["safety_stock_policy"] == "fixed_days").all())
+        self.assertTrue((r_z["safety_stock_policy"] == "z_score").all())
+
+    def test_invalid_safety_stock_policy_mode_raises(self):
+        df = self._make_base_df()
+        with self.assertRaises(ValueError):
+            generate_operational_data(df, safety_stock_policy="invalid")
 
 
 # ===========================================================================

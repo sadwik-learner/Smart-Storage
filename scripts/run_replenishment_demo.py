@@ -42,13 +42,17 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 import pandas as pd
+from src.inventory_formulas import SafetyStockPolicy
 from src.replenishment import build_recommendations
+from src.synthetic_operational_data import generate_operational_data
 
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
-OPERATIONAL_CSV = ROOT / "dataset" / "retail_inventory_with_operations.csv"
-OUTPUT_CSV      = ROOT / "outputs" / "demo_replenishment_recommendations.csv"
+RAW_INVENTORY_CSV = ROOT / "dataset" / "retail_store_inventory.csv"
+OPERATIONAL_CSV   = ROOT / "dataset" / "retail_inventory_with_operations.csv"
+ARIMA_FORECAST_CSV = ROOT / "data" / "processed" / "arima_predictions_test.csv"
+OUTPUT_CSV        = ROOT / "outputs" / "demo_replenishment_recommendations.csv"
 
 
 # ---------------------------------------------------------------------------
@@ -94,26 +98,40 @@ def make_synthetic_forecast_fixture(products: list, stores: list) -> pd.DataFram
 def run_demo(
     *,
     forecast_csv: "str | None" = None,
+    forecast_column: str = "forecast_units",
+    forecast_date_column: str = "forecast_date",
     forecast_mode: str = "scalar",
     safety_days: float = 2.0,
+    safety_stock_policy: str = "from_operations",
+    z_score: float = 1.65,
+    use_arima: bool = False,
     output_path: Path = OUTPUT_CSV,
 ) -> pd.DataFrame:
     """Load data, build recommendations, save and summarise results."""
 
+    if use_arima:
+        if not ARIMA_FORECAST_CSV.exists():
+            sys.exit(f"[ERROR] ARIMA forecast file not found: {ARIMA_FORECAST_CSV}")
+        forecast_csv = str(ARIMA_FORECAST_CSV)
+        forecast_column = "arima_1_0_0_forecast"
+        forecast_date_column = "Date"
+        forecast_mode = "timeseries"
+
     # ------------------------------------------------------------------
-    # Load operational data
+    # Load (or generate) operational data
     # ------------------------------------------------------------------
     if not OPERATIONAL_CSV.exists():
-        sys.exit(
-            f"[ERROR] Operational dataset not found: {OPERATIONAL_CSV}\n"
-            "Run this first:\n"
-            "  python -m src.synthetic_operational_data "
-            "--input dataset/retail_store_inventory.csv "
-            "--output dataset/retail_inventory_with_operations.csv --seed 42"
-        )
-
-    print(f"Loading operational data from: {OPERATIONAL_CSV}")
-    ops = pd.read_csv(OPERATIONAL_CSV)
+        if not RAW_INVENTORY_CSV.exists():
+            sys.exit(f"[ERROR] Canonical dataset not found: {RAW_INVENTORY_CSV}")
+        print(f"Operational dataset not found at {OPERATIONAL_CSV}; generating with seed=42...")
+        raw_df = pd.read_csv(RAW_INVENTORY_CSV)
+        ops = generate_operational_data(raw_df, seed=42)
+        OPERATIONAL_CSV.parent.mkdir(parents=True, exist_ok=True)
+        ops.to_csv(OPERATIONAL_CSV, index=False)
+        print(f"  -> Saved {len(ops):,} enriched rows to {OPERATIONAL_CSV}")
+    else:
+        print(f"Loading operational data from: {OPERATIONAL_CSV}")
+        ops = pd.read_csv(OPERATIONAL_CSV)
     print(f"  -> {len(ops):,} rows, {ops['Product ID'].nunique()} products, "
           f"{ops['Store ID'].nunique()} stores")
 
@@ -150,12 +168,21 @@ def run_demo(
     # ------------------------------------------------------------------
     # Run replenishment engine
     # ------------------------------------------------------------------
-    print("\nRunning replenishment engine...")
+    policy_arg = (
+        "from_operations"
+        if safety_stock_policy == "from_operations"
+        else SafetyStockPolicy(safety_stock_policy)
+    )
+    print(f"\nRunning replenishment engine (mode={forecast_mode}, policy={safety_stock_policy})...")
     recommendations = build_recommendations(
         inventory_df=inventory_snapshot,
         forecast_df=forecast_df,
         operational_df=ops,
+        forecast_column=forecast_column,
+        forecast_date_column=forecast_date_column,
         safety_days=safety_days,
+        safety_stock_policy=policy_arg,
+        z_score=z_score,
         forecast_mode=forecast_mode,
     )
 
@@ -221,17 +248,39 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--forecast-csv", default=None,
-        help="Path to a real forecast CSV (Product ID, Store ID, forecast_units). "
-             "If omitted, synthetic demo fixtures are used."
+        help="Path to a real forecast CSV (Product ID, Store ID, forecast column). "
+             "If omitted (and --use-arima is not set), synthetic demo fixtures are used."
+    )
+    parser.add_argument(
+        "--use-arima", action="store_true",
+        help="Use data/processed/arima_predictions_test.csv (arima_1_0_0_forecast) in timeseries mode."
+    )
+    parser.add_argument(
+        "--forecast-column", default="forecast_units",
+        help="Forecast demand column name (default: forecast_units)."
+    )
+    parser.add_argument(
+        "--forecast-date-column", default="forecast_date",
+        help="Date column name for timeseries forecasts (default: forecast_date)."
     )
     parser.add_argument(
         "--forecast-mode", choices=["scalar", "timeseries"], default="scalar",
         help="'scalar' = one average value per product-store (default). "
-             "'timeseries' = one row per future date with a 'forecast_date' column."
+             "'timeseries' = one row per future date."
+    )
+    parser.add_argument(
+        "--safety-stock-policy",
+        choices=["from_operations", "fixed_days", "z_score"],
+        default="from_operations",
+        help="Safety-stock policy (default: from_operations, reading per-product policy)."
     )
     parser.add_argument(
         "--safety-days", type=float, default=2.0,
-        help="Safety buffer days (default 2.0 for demo -- more conservative than engine default)."
+        help="Fallback safety buffer days for fixed_days policy (default 2.0)."
+    )
+    parser.add_argument(
+        "--z-score", type=float, default=1.65,
+        help="Fallback Z-score for z_score policy (default 1.65)."
     )
     parser.add_argument(
         "--output", default=str(OUTPUT_CSV),
@@ -241,7 +290,12 @@ if __name__ == "__main__":
 
     run_demo(
         forecast_csv=args.forecast_csv,
+        forecast_column=args.forecast_column,
+        forecast_date_column=args.forecast_date_column,
         forecast_mode=args.forecast_mode,
         safety_days=args.safety_days,
+        safety_stock_policy=args.safety_stock_policy,
+        z_score=args.z_score,
+        use_arima=args.use_arima,
         output_path=Path(args.output),
     )

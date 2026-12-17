@@ -1,0 +1,57 @@
+Feature,Importance
+numerical__Inventory Level,0.13079877
+numerical__sales_lag_1,0.020366875
+numerical__sales_lag_7,0.020184493
+numerical__Competitor Pricing,0.02018441
+numerical__rolling_std_7,0.019903583
+numerical__rolling_mean_7,0.019686542
+numerical__day,0.019238768
+numerical__Price,0.019039175
+numerical__month,0.018670099
+numerical__Units Ordered,0.018543307
+numerical__day_of_week,0.018463314
+categorical__Seasonality_Spring,0.017729118
+numerical__Discount,0.01759891
+categorical__Seasonality_Autumn,0.01759109
+numerical__year,0.017228972
+categorical__Weather Condition_Cloudy,0.01719122
+categorical__Product ID_P0007,0.01718826
+categorical__Product ID_P0011,0.01673768
+numerical__Holiday/Promotion,0.016664304
+categorical__Product ID_P0001,0.01662058
+categorical__Region_West,0.016403504
+categorical__Region_East,0.016386874
+categorical__Seasonality_Summer,0.016329303
+categorical__Product ID_P0017,0.015999755
+categorical__Region_North,0.015968546
+categorical__Weather Condition_Snowy,0.015920307
+categorical__Product ID_P0019,0.015789378
+categorical__Weather Condition_Rainy,0.01563481
+categorical__Product ID_P0008,0.015554927
+categorical__Product ID_P0010,0.015535867
+categorical__Product ID_P0020,0.015481221
+categorical__Product ID_P0005,0.015394311
+categorical__Product ID_P0013,0.015343612
+categorical__Category_Electronics,0.015149971
+categorical__Seasonality_Winter,0.01507941
+categorical__Category_Furniture,0.015072936
+categorical__Product ID_P0004,0.015047504
+categorical__Category_Groceries,0.015001412
+categorical__Product ID_P0009,0.014981495
+categorical__Product ID_P0003,0.0148972515
+categorical__Product ID_P0006,0.014809763
+categorical__Weather Condition_Sunny,0.014759072
+categorical__Region_South,0.014730383
+categorical__Product ID_P0012,0.014640039
+categorical__Product ID_P0016,0.014639289
+categorical__Product ID_P0014,0.014292801
+categorical__Category_Toys,0.014173863
+categorical__Product ID_P0018,0.014108044
+categorical__Product ID_P0002,0.0134929
+categorical__Category_Clothing,0.013335554
+categorical__Product ID_P0015,0.012994078
+categorical__Store ID_S003,0.011535632
+categorical__Store ID_S005,0.011308424
+categorical__Store ID_S004,0.011019563
+categorical__Store ID_S001,0.010223999
+categorical__Store ID_S002,0.009334754

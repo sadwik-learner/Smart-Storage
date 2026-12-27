@@ -1,0 +1,62 @@
+---
+config:
+  theme: base
+  themeVariables:
+    background: "#0C101A"
+    primaryColor: "#151D2B"
+    primaryTextColor: "#F5F8FF"
+    primaryBorderColor: "#416B9B"
+    lineColor: "#90A4C2"
+    edgeLabelBackground: "#151D2B"
+    fontFamily: "Segoe UI, Arial, sans-serif"
+  flowchart:
+    curve: stepBefore
+    nodeSpacing: 35
+    rankSpacing: 48
+---
+flowchart TD
+    subgraph PIPE["SmartStorage • Data and forecasting"]
+      direction LR
+      A("Data Input<br/>Sales and inventory history<br/>Simulated POS, manual entry or CSV<br/>Supplier terms and store settings")
+      B("Data Processing<br/>Clean and validate daily records<br/>Exploratory data analysis<br/>Lag and rolling features")
+      C("Demand Forecasting<br/>Offline model evaluation and selection<br/>ARIMA per store and product<br/>Predict at least seven days ahead")
+      A --> B --> C
+    end
+    PIPE --> D("Inventory Decision Engine<br/>Apply uplift and calculate cover, lead-time demand,<br/>safety stock, reorder point, position and EOQ")
+    D --> E{"Inventory Status"}
+    E --> F("Critical Stock<br/>Below one day of cover")
+    E --> G("Low Stock<br/>One to under two days")
+    E --> H("Healthy Stock<br/>At least two days without excess<br/>or zero demand")
+    E --> I("Overstock<br/>Cover at or above threshold and<br/>14-day mean sales below planned demand")
+    F --> J
+    G --> J
+    H --> J
+    J{"Can we recommend an order?<br/>Position at or below reorder point<br/>Current forecast and positive demand<br/>No pending order and room for MOQ"}
+    J -->|Yes| K("Calculate Reorder Quantity<br/>Apply EOQ, supplier minimum and available space")
+    K --> L("Generate Alert")
+    L --> M("Owner Reviews Recommendation")
+    M --> N{"Owner Approves?"}
+    N -->|Yes| O("Create Purchase Order<br/>Record pending units")
+    O --> P("Notify Warehouse Manager")
+    P --> Q("Manager Acknowledges Order")
+    Q --> R("Stock Replenishment<br/>Record partial or full receipt")
+    R --> S("Update Inventory<br/>Add received units and reduce pending<br/>Record stock movement")
+    S -. Updated balances .-> A
+    I --> T("Pause New Orders<br/>Owner reviews possible markdowns")
+    T --> U("Continue Monitoring")
+    J -->|No| U
+    N -->|No| U
+    U -. Reassess after changes .-> D
+    classDef standard fill:#151D2B,stroke:#416B9B,color:#F5F8FF
+    classDef decision fill:#112940,stroke:#38698D,color:#93CBFF
+    classDef critical fill:#351D29,stroke:#874351,color:#FF989C
+    classDef low fill:#33291D,stroke:#856231,color:#FFCD77
+    classDef healthy fill:#142F2B,stroke:#306F60,color:#6CE0B3
+    classDef excess fill:#29223E,stroke:#655088,color:#C4ADFF
+    class A,B,K,L,M,U standard
+    class E,J,N decision
+    class F critical
+    class G low
+    class C,H,O,P,Q,R,S healthy
+    class D,I,T excess
+    style PIPE fill:#0C101A,stroke:#374962,color:#C4CDDF

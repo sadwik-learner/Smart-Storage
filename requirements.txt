@@ -6,3 +6,5 @@ scikit-learn
 xgboost
 jupyter
 openpyxl
+statsmodels==0.15.0
+patsy==1.0.3

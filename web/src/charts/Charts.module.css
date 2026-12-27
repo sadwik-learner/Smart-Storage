@@ -1,0 +1,35 @@
+.plot {
+  height: 238px;
+  min-width: 0;
+  position: relative;
+}
+.tooltip {
+  background: var(--layer);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 12px;
+  line-height: 1.7;
+  box-shadow: 0 8px 28px #04041635;
+}
+.tooltip div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--sub);
+}
+.pie {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+.pie path {
+  transition: opacity 0.2s;
+  outline: none;
+}
+@media (max-width: 630px) {
+  .plot {
+    height: 202px;
+  }
+}

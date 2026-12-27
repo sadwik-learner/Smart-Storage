@@ -1,3 +1,15 @@
 .venv/
 __pycache__/
 *.py[cod]
+
+web/node_modules/
+web/dist/
+web/*.png
+web/artifacts/
+
+node_modules/
+.env
+.env.local
+.venv-ml/
+backend/.local/
+~$*.docx

@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="2120" viewBox="0 0 1500 2120"><title>SmartStorage complete inventory workflow</title>
+<rect x="0" y="0" width="1500" height="2120" rx="0" fill="#0C101A" stroke="none" stroke-width="2"/>
+<text x="100" y="70" fill="#6CE0B3" font-size="21" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="start">SMARTSTORAGE     /     INVENTORY DECISION INTELLIGENCE</text>
+<text x="100" y="137" fill="#F5F8FF" font-size="52" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="start">From sales data to replenishment</text>
+<text x="100" y="180" fill="#C4CDDF" font-size="26" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="start">Follow one product at one store from demand prediction to a confirmed warehouse receipt.</text>
+<rect x="100" y="230" width="390" height="222" rx="22" fill="#151D2B" stroke="#416B9B" stroke-width="2"/>
+<text x="126" y="267" fill="#83C4FF" font-size="19" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="start">01</text>
+<text x="126" y="306" fill="#F5F8FF" font-size="29" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="start">Data Input</text>
+<text x="126" y="350" fill="#C4CDDF" font-size="21" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="start">Historical sales and inventory</text>
+<text x="126" y="382" fill="#C4CDDF" font-size="21" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="start">Simulated POS, manual entry or CSV</text>
+<text x="126" y="414" fill="#C4CDDF" font-size="21" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="start">Supplier terms and store settings</text>
+<rect x="555" y="230" width="390" height="222" rx="22" fill="#151D2B" stroke="#416B9B" stroke-width="2"/>
+<text x="581" y="267" fill="#83C4FF" font-size="19" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="start">02</text>
+<text x="581" y="306" fill="#F5F8FF" font-size="29" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="start">Data Processing</text>
+<text x="581" y="350" fill="#C4CDDF" font-size="21" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="start">Clean and validate daily records</text>
+<text x="581" y="382" fill="#C4CDDF" font-size="21" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="start">Explore trends and sales patterns</text>
+<text x="581" y="414" fill="#C4CDDF" font-size="21" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="start">Create lag and rolling features</text>
+<rect x="1010" y="230" width="390" height="222" rx="22" fill="#151D2B" stroke="#347760" stroke-width="2"/>
+<text x="1036" y="267" fill="#6CE0B3" font-size="19" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="start">03</text>
+<text x="1036" y="306" fill="#F5F8FF" font-size="29" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="start">Demand Forecasting</text>
+<text x="1036" y="350" fill="#C4CDDF" font-size="21" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="start">Evaluate models on historical data</text>
+<text x="1036" y="382" fill="#C4CDDF" font-size="21" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="start">Fit ARIMA to each store and product</text>
+<text x="1036" y="414" fill="#C4CDDF" font-size="21" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="start">Predict at least seven days ahead</text>
+<polyline points="490,341 554,341" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polygon points="554,341 539.0,333.0 539.0,349.0" fill="#90A4C2"/>
+<polyline points="945,341 1009,341" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polygon points="1009,341 994.0,333.0 994.0,349.0" fill="#90A4C2"/>
+<polyline points="1205,452 1205,491 750,491 750,530" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polygon points="750,530 758.0,515.0 742.0,515.0" fill="#90A4C2"/>
+<rect x="235.0" y="531" width="1030" height="126" rx="22" fill="#211E39" stroke="#574E84" stroke-width="2"/>
+<text x="750" y="571.0" fill="#C4ADFF" font-size="27" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Inventory Decision Engine</text>
+<text x="750" y="606.0" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Apply store uplift. Compute days of cover, lead-time demand and safety stock.</text>
+<text x="750" y="636.0" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Compare inventory position with the reorder point and calculate the economic order quantity.</text>
+<polyline points="750,657 750,695" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polygon points="750,695 758.0,680.0 742.0,680.0" fill="#90A4C2"/>
+<rect x="580.0" y="696" width="340" height="66" rx="22" fill="#112940" stroke="#38698D" stroke-width="2"/>
+<text x="750" y="738.0" fill="#83C4FF" font-size="27" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Inventory Status</text>
+<polyline points="750,762 750,791" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="251,791 1250,791" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="251,791 251,825" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polygon points="251,825 259.0,810.0 243.0,810.0" fill="#90A4C2"/>
+<rect x="101.0" y="826" width="300" height="135" rx="22" fill="#351D29" stroke="#874351" stroke-width="2"/>
+<text x="251" y="870.5" fill="#FF989C" font-size="27" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Critical Stock</text>
+<text x="251" y="905.5" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Less than one day</text>
+<text x="251" y="935.5" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">of cover</text>
+<polyline points="584,791 584,825" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polygon points="584,825 592.0,810.0 576.0,810.0" fill="#90A4C2"/>
+<rect x="434.0" y="826" width="300" height="135" rx="22" fill="#33291D" stroke="#856231" stroke-width="2"/>
+<text x="584" y="870.5" fill="#FFCD77" font-size="27" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Low Stock</text>
+<text x="584" y="905.5" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">At least one day</text>
+<text x="584" y="935.5" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">but less than two</text>
+<polyline points="917,791 917,825" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polygon points="917,825 925.0,810.0 909.0,810.0" fill="#90A4C2"/>
+<rect x="767.0" y="826" width="300" height="135" rx="22" fill="#142F2B" stroke="#306F60" stroke-width="2"/>
+<text x="917" y="870.5" fill="#6CE0B3" font-size="27" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Healthy Stock</text>
+<text x="917" y="905.5" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">At least two days</text>
+<text x="917" y="935.5" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">without excess*</text>
+<polyline points="1250,791 1250,825" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polygon points="1250,825 1258.0,810.0 1242.0,810.0" fill="#90A4C2"/>
+<rect x="1100.0" y="826" width="300" height="135" rx="22" fill="#29223E" stroke="#655088" stroke-width="2"/>
+<text x="1250" y="870.5" fill="#C4ADFF" font-size="27" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Overstock</text>
+<text x="1250" y="905.5" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Cover meets the limit</text>
+<text x="1250" y="935.5" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">and recent sales lag</text>
+<polyline points="251,961 251,998" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="584,961 584,998" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="917,961 917,998" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="251,998 917,998" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="584,998 584,1032" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polygon points="584,1032 592.0,1017.0 576.0,1017.0" fill="#90A4C2"/>
+<polyline points="1250,961 1250,1032" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polygon points="1250,1032 1258.0,1017.0 1242.0,1017.0" fill="#90A4C2"/>
+<rect x="147.0" y="1033" width="874" height="136" rx="22" fill="#112940" stroke="#38698D" stroke-width="2"/>
+<text x="584" y="1078.0" fill="#83C4FF" font-size="27" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Can we recommend an order?</text>
+<text x="584" y="1113.0" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Position at or below reorder point • Current forecast • Positive demand</text>
+<text x="584" y="1143.0" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">No pending order • Enough space for the supplier minimum</text>
+<rect x="1100.0" y="1033" width="300" height="136" rx="22" fill="#29223E" stroke="#655088" stroke-width="2"/>
+<text x="1250" y="1078.0" fill="#C4ADFF" font-size="27" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Pause new orders</text>
+<text x="1250" y="1113.0" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Owner reviews possible</text>
+<text x="1250" y="1143.0" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">discounts or markdowns</text>
+<polyline points="584,1169 584,1236" stroke="#6CE0B3" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polygon points="584,1236 592.0,1221.0 576.0,1221.0" fill="#6CE0B3"/>
+<rect x="552.852783203125" y="1184" width="62.29443359375" height="32" rx="10" fill="#0C101A" stroke="none" stroke-width="2"/>
+<text x="584" y="1206" fill="#6CE0B3" font-size="19" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">YES</text>
+<rect x="224.0" y="1237" width="720" height="110" rx="22" fill="#151D2B" stroke="#374962" stroke-width="2"/>
+<text x="584" y="1285.0" fill="#83C4FF" font-size="27" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Calculate reorder quantity</text>
+<text x="584" y="1320.0" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Respect the economic lot, minimum order and free space.</text>
+<polyline points="584,1347 584,1394" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polygon points="584,1394 592.0,1379.0 576.0,1379.0" fill="#90A4C2"/>
+<rect x="224.0" y="1395" width="720" height="110" rx="22" fill="#151D2B" stroke="#374962" stroke-width="2"/>
+<text x="584" y="1443.0" fill="#83C4FF" font-size="27" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Generate an alert for the owner</text>
+<text x="584" y="1478.0" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Owner reviews quantity, urgency and stock position.</text>
+<polyline points="584,1505 584,1553" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polygon points="584,1553 592.0,1538.0 576.0,1538.0" fill="#90A4C2"/>
+<rect x="411.0" y="1554" width="346" height="74" rx="22" fill="#112940" stroke="#38698D" stroke-width="2"/>
+<text x="584" y="1600.0" fill="#83C4FF" font-size="27" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Owner approves?</text>
+<polyline points="1021,1101 1060,1101 1060,1365 1099,1365" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polygon points="1099,1365 1084.0,1357.0 1084.0,1373.0" fill="#90A4C2"/>
+<rect x="1030.290771484375" y="1194" width="59.41845703125" height="32" rx="10" fill="#0C101A" stroke="none" stroke-width="2"/>
+<text x="1060" y="1216" fill="#FFCD77" font-size="19" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">NO</text>
+<polyline points="1250,1169 1250,1290" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polygon points="1250,1290 1258.0,1275.0 1242.0,1275.0" fill="#90A4C2"/>
+<rect x="1100.0" y="1291" width="300" height="148" rx="22" fill="#151D2B" stroke="#374962" stroke-width="2"/>
+<text x="1250" y="1342.0" fill="#F5F8FF" font-size="27" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Continue monitoring</text>
+<text x="1250" y="1377.0" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Check warnings and</text>
+<text x="1250" y="1407.0" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">reassess after changes.</text>
+<polyline points="757,1591 1250,1591 1250,1440" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polygon points="1250,1440 1242.0,1455.0 1258.0,1455.0" fill="#90A4C2"/>
+<rect x="894.55615234375" y="1575" width="152.8876953125" height="32" rx="10" fill="#0C101A" stroke="none" stroke-width="2"/>
+<text x="971" y="1597" fill="#FFCD77" font-size="19" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">NO  /  REJECT</text>
+<polyline points="584,1628 584,1678 295,1678 295,1730" stroke="#6CE0B3" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polygon points="295,1730 303.0,1715.0 287.0,1715.0" fill="#6CE0B3"/>
+<rect x="495.008544921875" y="1662" width="177.98291015625" height="32" rx="10" fill="#0C101A" stroke="none" stroke-width="2"/>
+<text x="584" y="1684" fill="#6CE0B3" font-size="19" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">YES  /  APPROVE</text>
+<polyline points="1400,1365 1452,1365 1452,491 1206,491" stroke="#90A4C2" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="10 8"/>
+<polygon points="1206,491 1221.0,499.0 1221.0,483.0" fill="#90A4C2"/>
+<rect x="100.0" y="1731" width="390" height="142" rx="22" fill="#142D29" stroke="#356B5F" stroke-width="2"/>
+<text x="295" y="1779.0" fill="#6CE0B3" font-size="27" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Create purchase order</text>
+<text x="295" y="1814.0" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Record the pending quantity.</text>
+<text x="295" y="1844.0" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Notify the warehouse manager.</text>
+<rect x="555.0" y="1731" width="390" height="142" rx="22" fill="#142D29" stroke="#356B5F" stroke-width="2"/>
+<text x="750" y="1779.0" fill="#6CE0B3" font-size="27" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Receive the goods</text>
+<text x="750" y="1814.0" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Manager acknowledges the order</text>
+<text x="750" y="1844.0" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">and records partial or full receipt.</text>
+<rect x="1010.0" y="1731" width="390" height="142" rx="22" fill="#142D29" stroke="#356B5F" stroke-width="2"/>
+<text x="1205" y="1779.0" fill="#6CE0B3" font-size="27" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Update inventory</text>
+<text x="1205" y="1814.0" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">Add received units, reduce pending</text>
+<text x="1205" y="1844.0" fill="#C4CDDF" font-size="22" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">and log the stock movement.</text>
+<polyline points="490,1802 554,1802" stroke="#6CE0B3" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polygon points="554,1802 539.0,1794.0 539.0,1810.0" fill="#6CE0B3"/>
+<polyline points="945,1802 1009,1802" stroke="#6CE0B3" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polygon points="1009,1802 994.0,1794.0 994.0,1810.0" fill="#6CE0B3"/>
+<polyline points="1205,1873 1205,1926 52,1926 52,341 99,341" stroke="#6CE0B3" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="10 8"/>
+<polygon points="99,341 84.0,333.0 84.0,349.0" fill="#6CE0B3"/>
+<rect x="459.50927734375" y="1910" width="580.9814453125" height="32" rx="10" fill="#0C101A" stroke="none" stroke-width="2"/>
+<text x="750" y="1932" fill="#6CE0B3" font-size="19" font-weight="700" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">UPDATED BALANCES AND NEW SALES FEED THE NEXT CYCLE</text>
+<text x="100" y="1996" fill="#C4CDDF" font-size="21" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="start">* Cover uses on-hand stock divided by planned daily demand. With zero demand, no purchase is proposed.</text>
+<text x="100" y="2033" fill="#C4CDDF" font-size="21" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="start">Overstock also requires the last 14 days of average sales to fall below planned demand. A stale forecast needs a new run.</text>
+<text x="100" y="2070" fill="#C4CDDF" font-size="21" font-weight="400" font-family="Segoe UI,Arial,sans-serif" text-anchor="start">Model comparison runs offline. Barcode scanner data can enter via CSV. The app has no direct scanner connection.</text>
+</svg>

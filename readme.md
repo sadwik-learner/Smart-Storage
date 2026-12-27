@@ -12,6 +12,26 @@ The project combines machine learning, inventory optimization, and Agentic AI to
 
 
 
+
+### Run the integrated application
+
+The local stack uses React, Vite, Express, MongoDB and a managed Python process. Start local MongoDB, then run these PowerShell commands for initial setup:
+
+```powershell
+cd backend
+npm.cmd install
+# If backend\.env does not exist, copy the example: Copy-Item .env.example .env
+npm.cmd run seed
+cd ..\web
+npm.cmd install
+cd ..
+npm.cmd run dev
+```
+
+Open [localhost:5173](http://localhost:5173). The root command starts both Express and Vite. Set up owner, manager and admin passwords on the first visit.
+
+The demonstration uses January 2024 data, simulated supplier terms and simulated POS transactions. Human approval creates an internal purchase order. The warehouse records physical receipts. Notifications remain in the application.
+
 ### Repository Structure
 
 ```text
@@ -44,15 +64,11 @@ Smart-Storage/
 ├── tests/
 │   └── test_inventory_formulas.py              # 80 unit & integration tests
 │
-├── docs/
-│   ├── operational_layer.md                    # Operational schema, pipeline & governance
-│   ├── formula_explanation.md                  # Mathematical formulas & worked examples
-│   └── results_writeup.md                      # Forecasting & replenishment results report
-│
-├── outputs/                                    # Generated recommendation CSVs
-├── SmartStorage_EDA.ipynb                      # Exploratory Data Analysis notebook
-├── modelling.ipynb                             # Modeling exploration notebook
-├── SmartStorage_EDA_Summary.docx               # Detailed EDA report
+├── backend/                                    # Express API, MongoDB models and seed script
+├── ml-service/                                 # Managed Python forecasting worker
+├── web/                                        # React dashboard and Vite configuration
+├── outputs/                                    # Recommendation CSV fixtures used by database seed
+├── dev.mjs                                     # Starts Express and Vite together
 ├── readme.md
 └── requirements.txt
 ```
@@ -70,22 +86,6 @@ dataset/
 
 The `retail_store_inventory.csv` file is the agreed canonical dataset for the project. The original dataset should not be manually modified; `src/synthetic_operational_data.py` generates `retail_inventory_with_operations.csv` reproducibly from it.
 
-#### `SmartStorage_EDA.ipynb` & `SmartStorage_EDA_Summary.docx`
-
-Contains the Exploratory Data Analysis of the retail dataset, including:
-
-- Dataset structure and dimensions
-- Data types
-- Missing-value analysis
-- Duplicate analysis
-- Numerical statistics
-- Categorical analysis
-- Sales analysis
-- Inventory analysis
-- Time-series analysis
-- Correlation analysis
-- Important dataset observations and limitations
-
 #### `src/` Forecasting Pipeline (Mahendar)
 
 Leakage-safe time-series forecasting modules:
@@ -98,7 +98,7 @@ Leakage-safe time-series forecasting modules:
 
 #### `requirements.txt`
 
-Contains the Python libraries required to run the project notebooks and models.
+Contains the Python libraries required by the forecasting and inventory-modeling code.
 
 ### Dataset
 
@@ -173,7 +173,7 @@ The current agreed feature set includes relevant historical and contextual varia
 
 All team members must use the same version of this file.
 
-The original dataset should not be manually modified. Data cleaning and feature engineering should be performed through reproducible code in the notebooks.
+The original dataset should not be manually modified. Data cleaning and feature engineering should be performed through the reproducible Python modules and scripts.
 
 ### Team Contribution
 
@@ -204,12 +204,6 @@ Changes should be reviewed and merged into the main branch through the team's ag
 - **`src/inventory_formulas.py`**: Pure-Python, unit-tested core inventory math library (Safety Stock `FIXED_DAYS` and `Z_SCORE`, Expected Lead-Time Demand, Reorder Point, Economic Order Quantity, Inventory Position, Order Quantity Recommendation with MOQ and storage capacity constraints).
 - **`src/replenishment.py`**: End-to-end replenishment engine combining the latest inventory snapshots, demand forecasts (scalar or time-series), and operational parameters into explainable replenishment decisions with risk levels and cost projections.
 - **`scripts/run_replenishment_demo.py`**: End-to-end demonstration script that loads (or auto-generates) operational data, applies synthetic demo fixtures or real model forecasts (e.g., `--use-arima`), and exports recommendations to `outputs/`.
-
-### Documentation & Results
-
-- `docs/operational_layer.md`: Detailed architecture of the operational layer, schema definitions, risk level explanations, and human-in-the-loop policies.
-- `docs/formula_explanation.md`: Mathematical formulations, worked numerical examples, and decision matrices for all inventory formulas.
-- `docs/results_writeup.md`: Full experimental and operational results write-up covering forecasting benchmarks, synthetic operational distributions, end-to-end replenishment outcomes, and policy sensitivity analysis.
 
 ### Running the Tests
 

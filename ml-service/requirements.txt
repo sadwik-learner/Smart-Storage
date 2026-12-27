@@ -1,0 +1,5 @@
+statsmodels==0.15.0
+patsy==1.0.3
+numpy==2.4.6
+pandas==3.0.6
+scipy==1.17.1
